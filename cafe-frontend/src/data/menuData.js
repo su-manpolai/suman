@@ -59,7 +59,7 @@ const menuData = [
       category: "Burger",
       description: "Juicy chicken burger with special sauce",
       price: 180,
-      image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600",
+      image: "https://tse4.mm.bing.net/th/id/OIP.cs0X6h59xBdU576JnhtBJQHaFj?r=0&pid=Api&h=220&P=0",
       available: true
     },
     {
