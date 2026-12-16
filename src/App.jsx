@@ -1,17 +1,3 @@
-import React from 'react'
-
-function 
-(props) {
-  return (
-    <div>
-      <h1>hello{props.name} apirants</h1>
-    </div>
-  )
-}
-function App(){
-return <App1 name='teks accademy' />
-}
-export default App
 
 
 

@@ -1,0 +1,76 @@
+const menuData = [
+    {
+      id: 1,
+      name: "Classic Burger",
+      category: "Burger",
+      description: "Fresh burger with cheese and vegetables",
+      price: 120,
+      image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
+      available: true
+    },
+    {
+      id: 2,
+      name: "Cheese Pizza",
+      category: "Pizza",
+      description: "Delicious cheese pizza with fresh toppings",
+      price: 220,
+      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",
+      available: true
+    },
+    {
+      id: 3,
+      name: "French Fries",
+      category: "Snacks",
+      description: "Crispy golden potato fries",
+      price: 90,
+      image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
+      available: true
+    },
+    {
+      id: 4,
+      name: "Cold Coffee",
+      category: "Drinks",
+      description: "Chilled creamy coffee",
+      price: 100,
+      image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",
+      available: true
+    },
+    {
+      id: 5,
+      name: "Chocolate Cake",
+      category: "Desserts",
+      description: "Soft chocolate cake",
+      price: 150,
+      image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+      available: true
+    },
+    {
+      id: 6,
+      name: "Veg Sandwich",
+      category: "Snacks",
+      description: "Fresh vegetable sandwich",
+      price: 110,
+      image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600",
+      available: true
+    },
+    {
+      id: 7,
+      name: "Chicken Burger",
+      category: "Burger",
+      description: "Juicy chicken burger with special sauce",
+      price: 180,
+      image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600",
+      available: true
+    },
+    {
+      id: 8,
+      name: "Cold Drink",
+      category: "Drinks",
+      description: "Refreshing chilled beverage",
+      price: 50,
+      image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600",
+      available: true
+    }
+  ];
+  
+  export default menuData;
