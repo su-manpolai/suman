@@ -6,6 +6,8 @@ import { Search } from "lucide-react";
 function MenuPage() {
 
   const [category, setCategory] = useState("All");
+  const [foodType, setFoodType] = useState("Veg");
+
 
   const [search, setSearch] = useState("");
 
@@ -18,13 +20,18 @@ function MenuPage() {
     "Desserts"
   ];
 
+ 
+
   const filteredItems = menuData.filter((item) => {
 
+    console.log(`Food Type: ${item.foodType}`);
+
     const categoryMatch =
-      category === "All" || item.category === category;
+      category === "All" || item.category === category; 
 
     const searchMatch =
       item.name.toLowerCase().includes(search.toLowerCase());
+
 
     return categoryMatch && searchMatch && item.available;
 
@@ -116,7 +123,7 @@ function MenuPage() {
           ))
 
         ) : (
-
+ 
           <div className="col-12 text-center py-5">
 
             <h4>No food items found</h4>
@@ -132,5 +139,4 @@ function MenuPage() {
   );
 
 }
-
 export default MenuPage;
