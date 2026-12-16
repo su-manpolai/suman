@@ -4,7 +4,7 @@ const menuData = [
       name: "Classic Burger",
       category: "Burger",
       description: "Fresh burger with cheese and vegetables",
-      price: 120,
+      price: 100,
       image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
       available: true
     },
