@@ -3,6 +3,7 @@ const menuData = [
       id: 1,
       name: "Classic Burger",
       category: "Burger",
+       food_type:"veg",
       description: "Fresh burger with cheese and vegetables",
       price: 100,
       image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
