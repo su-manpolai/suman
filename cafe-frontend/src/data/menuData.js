@@ -76,7 +76,7 @@ const menuData = [
       foodType: "Veg",
       description: "Refreshing chilled beverage",
       price: 50,
-      image: "https://img.magnific.com/free-psd/tall-chilled-glass-bubbly-dark-soda-filled-brim-with-ice-cubes-covered-condensation-against-solid-black-background_84443-63593.jpg?semt=ais_hybrid&w=740&q=80",
+      image: "https://images.pexels.com/photos/34385014/pexels-photo-34385014.jpeg",
       available: true
     }
   ];
