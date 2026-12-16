@@ -1,5 +1,5 @@
 import React from "react";
-import { Plus } from "lucide-react";
+import { MarginLeft, Plus } from "lucide-react";
 import { useCart } from "../context/CartContext";
 
 function FoodCard({ item }) {
@@ -21,6 +21,9 @@ function FoodCard({ item }) {
         <span className="food-category">
           {item.category}
         </span>
+
+        <span style={{ color: item.foodType === 'Veg' ? 'green' : item.foodType === 'Non-veg' ? 'red' : 'grey' }}>{item.foodType}</span>
+
 
         <h5>{item.name}</h5>
 
