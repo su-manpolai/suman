@@ -41,9 +41,9 @@ function MenuPage() {
         </span>
 
         <h1>
-          Good Food.
+          Good vibe.
           <br />
-          Good Mood.
+          Good food.
         </h1>
 
         <p>
