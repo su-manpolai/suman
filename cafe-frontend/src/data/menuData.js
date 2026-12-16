@@ -68,7 +68,7 @@ const menuData = [
       category: "Drinks",
       description: "Refreshing chilled beverage",
       price: 50,
-      image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600",
+      image: "https://c.ndtvimg.com/gws/ms/-cold-drinks-side-effects-do-you-also-drink-a-lot-of-cold-drinks-in-summer-so-be-careful-these-can-be-serious-diseases/assets/1.jpeg?1684817275",
       available: true
     }
   ];
