@@ -1,32 +1,75 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 function CheckoutPage({ tableName }) {
 
-    const {
-        cart,
-        totalAmount,
-        clearCart,
-        increaseQuantity,
-        decreaseQuantity,
-        removeItem
-      } = useCart();
+  const {
+    cart,
+    totalAmount,
+    clearCart,
+    increaseQuantity,
+    decreaseQuantity,
+    removeItem
+  } = useCart();
 
   const navigate = useNavigate();
 
   const [customerName, setCustomerName] = useState("");
   const [mobile, setMobile] = useState("");
   const [orderType, setOrderType] = useState("DINE_IN");
-
   const [error, setError] = useState("");
 
+  // Increase item quantity
+  const handleIncrease = (itemId) => {
+    increaseQuantity(itemId);
+    setError("");
+  };
+
+  // Decrease item quantity
+  const handleDecrease = (itemId) => {
+    decreaseQuantity(itemId);
+    setError("");
+  };
+
+  // Remove individual item
+  const handleRemove = (itemId) => {
+    removeItem(itemId);
+    setError("");
+  };
+
+  // Add more items without clearing existing cart
+  const handleAddMore = () => {
+    navigate("/");
+  };
+
+  // Decline entire order
+  const handleDeclineOrder = () => {
+
+    const confirmDecline = window.confirm(
+      "Are you sure you want to cancel this order?"
+    );
+
+    if (confirmDecline) {
+      clearCart();
+      navigate("/");
+    }
+  };
+
+  // Confirm and place order
   const placeOrder = (e) => {
 
     e.preventDefault();
+    setError("");
 
     if (cart.length === 0) {
       setError("Please add food items first.");
+      return;
+    }
+
+    if (!customerName.trim()) {
+      setError("Please enter your name.");
       return;
     }
 
@@ -35,14 +78,18 @@ function CheckoutPage({ tableName }) {
       return;
     }
 
-    const orderNumber =
-      "CAFE-" + Date.now();
+    if (orderType === "DINE_IN" && !tableName) {
+      setError("Table number not detected. Please scan the table QR code again.");
+      return;
+    }
+
+    const orderNumber = "CAFE-" + Date.now();
 
     const order = {
 
       orderNumber,
 
-      customerName,
+      customerName: customerName.trim(),
 
       mobile,
 
@@ -55,12 +102,12 @@ function CheckoutPage({ tableName }) {
       items: cart.map((item) => ({
         id: item.id,
         name: item.name,
-        price: item.price,
+        price: Number(item.price),
         quantity: item.quantity,
-        subtotal: item.price * item.quantity
+        subtotal: Number(item.price) * item.quantity
       })),
 
-      totalAmount,
+      totalAmount: Number(totalAmount),
 
       orderStatus: "ORDER_PLACED",
 
@@ -70,30 +117,43 @@ function CheckoutPage({ tableName }) {
 
     };
 
-    const existingOrders = JSON.parse(
-      localStorage.getItem("cafeOrders") || "[]"
-    );
+    try {
 
-    existingOrders.push(order);
+      const existingOrders = JSON.parse(
+        localStorage.getItem("cafeOrders") || "[]"
+      );
 
-    localStorage.setItem(
-      "cafeOrders",
-      JSON.stringify(existingOrders)
-    );
+      existingOrders.push(order);
 
-    clearCart();
+      localStorage.setItem(
+        "cafeOrders",
+        JSON.stringify(existingOrders)
+      );
 
-    navigate("/tracking/" + orderNumber);
+      clearCart();
+
+      navigate("/tracking/" + orderNumber);
+
+    } catch (err) {
+
+      console.error("Order placement failed:", err);
+
+      setError("Unable to place order. Please try again.");
+
+    }
 
   };
 
+  // Empty cart
   if (cart.length === 0) {
 
     return (
 
-      <div className="container empty-cart">
+      <div className="container empty-cart text-center py-5">
 
         <h3>Your cart is empty!</h3>
+
+        <p>Add some delicious food to continue.</p>
 
         <button
           className="primary-button"
@@ -110,13 +170,15 @@ function CheckoutPage({ tableName }) {
 
   return (
 
-    <div className="container checkout-container">
+    <div className="container checkout-container py-4">
 
       <h2>Complete Your Order</h2>
 
-      <p>Enter your details to confirm your order.</p>
+      <p>Review your items and confirm your order.</p>
 
       <div className="row g-4">
+
+        {/* CUSTOMER DETAILS */}
 
         <div className="col-lg-7">
 
@@ -159,7 +221,10 @@ function CheckoutPage({ tableName }) {
             <input
               type="text"
               className="form-control mb-3"
-              value={tableName || "Not detected"}
+              value={orderType === "DINE_IN"
+                ? tableName || "Not detected"
+                : "Takeaway"
+              }
               disabled
             />
 
@@ -213,14 +278,23 @@ function CheckoutPage({ tableName }) {
               type="submit"
               className="primary-button w-100 mt-4"
             >
-
               Confirm Order
+            </button>
 
+            <button
+              type="button"
+              className="btn btn-outline-danger w-100 mt-2"
+              onClick={handleDeclineOrder}
+            >
+              Decline Order
             </button>
 
           </form>
 
         </div>
+
+
+        {/* ORDER SUMMARY */}
 
         <div className="col-lg-5">
 
@@ -231,35 +305,90 @@ function CheckoutPage({ tableName }) {
             {cart.map((item) => (
 
               <div
-                className="summary-item"
+                className="summary-item border-bottom py-3"
                 key={item.id}
               >
 
-                <span>
-                  {item.name} × {item.quantity}
-                </span>
+                <div className="d-flex justify-content-between">
 
-                <strong>
-                  ₹{(item.price * item.quantity).toFixed(2)}
-                </strong>
+                  <strong>{item.name}</strong>
+
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-danger"
+                    onClick={() => handleRemove(item.id)}
+                  >
+                    Remove
+                  </button>
+
+                </div>
+
+                <div className="d-flex justify-content-between align-items-center mt-2">
+
+                  <div className="d-flex align-items-center gap-2">
+
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-secondary"
+                      onClick={() => handleDecrease(item.id)}
+                      aria-label={`Decrease ${item.name} quantity`}
+                    >
+                      -
+                    </button>
+
+                    <strong>{item.quantity}</strong>
+
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-secondary"
+                      onClick={() => handleIncrease(item.id)}
+                      aria-label={`Increase ${item.name} quantity`}
+                    >
+                      +
+                    </button>
+
+                  </div>
+
+                  <strong>
+                    ₹{(
+                      Number(item.price) * item.quantity
+                    ).toFixed(2)}
+                  </strong>
+
+                </div>
 
               </div>
 
             ))}
 
+            {/* ADD MORE ITEMS */}
+
+            <button
+              type="button"
+              className="btn btn-outline-primary w-100 mt-3"
+              onClick={handleAddMore}
+            >
+              + Add More Items
+            </button>
+
             <hr />
 
-            <div className="summary-total">
+            {/* TOTAL */}
+
+            <div className="summary-total d-flex justify-content-between">
 
               <span>Total Amount</span>
 
-              <strong>₹{totalAmount.toFixed(2)}</strong>
+              <strong>
+                ₹{Number(totalAmount).toFixed(2)}
+              </strong>
 
             </div>
 
             <p className="small text-muted mt-3">
-              Payment will be available after your order
-              is ready and the final bill is generated.
+              Review your order carefully before confirming.
+              Payment will be available after your order is
+              ready and the final bill is generated.
             </p>
 
           </div>
